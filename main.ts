@@ -1,9 +1,13 @@
-import { readFileSync } from "node:fs";
+import { copyFileSync, mkdirSync } from 'node:fs';
+import { join } from 'node:path';
 
-const posts = (JSON.parse(readFileSync("POSTS.json", "utf8")) as { posts: string[] }).posts;
-if (!Array.isArray(posts) || posts.length < 1 || posts.length > 4) {
-  throw new Error("POSTS.json must list 1 to 4 posts");
+const BOT_DIR = process.env.MAKEFUN_BOT_DIR ?? '/bot';
+const OUTPUT_DIR = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+
+mkdirSync(OUTPUT_DIR, { recursive: true });
+try {
+  copyFileSync(join(BOT_DIR, 'POSTS.json'), join(OUTPUT_DIR, 'POSTS.json'));
+} catch (err) {
+  console.error(`POSTS.json could not be copied from ${BOT_DIR}: ${(err as Error).message}`);
+  process.exit(1);
 }
-if (new Set(posts).size !== posts.length) throw new Error("duplicate post");
-for (const p of posts) if (!p.startsWith("https://x.com/")) throw new Error("bad url");
-console.log(posts.length);
