@@ -1,3 +1,4 @@
+// Boost X entry: copy POSTS.json to the output directory.
 import { copyFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 
