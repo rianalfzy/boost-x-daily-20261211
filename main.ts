@@ -1,6 +1,6 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
-const posts = JSON.parse(readFileSync("POSTS.json", "utf8")) as string[];
+const posts = (JSON.parse(readFileSync("POSTS.json", "utf8")) as { posts: string[] }).posts;
 if (!Array.isArray(posts) || posts.length < 1 || posts.length > 4) {
   throw new Error("POSTS.json must list 1 to 4 posts");
 }
